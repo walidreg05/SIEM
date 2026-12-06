@@ -2,7 +2,7 @@
 SIEM : Security  information and event management 
 
 As a Detection engineer , or a security engineer or threat detector engineer , whatever you want to call it , SIEM will help you to collect, analyze, and monitor security data in one central place. in real time , 
-![[Pasted image 20261126233355.png]]
+![Pasted image 20261126233355.png](Photo/Pasted image 20261126233355.png)
 
 
 These devices continuously generate logs , we can call them **log sources**  , the logs generated ere extremely helpful to identify and analyse malicious activities , or general troubleshooting ,
@@ -39,7 +39,7 @@ Network-related logs are generated when the hosts communicate with each other or
 
 # Why SIEM ? 
 
-![[siem_pipeline_creative_design.svg|621]]
+![siem_pipeline_creative_design.svg](Photo/siem_pipeline_creative_design.svg)
 
 The SIEM solves the issues discussed in the previous task , furthermore , it provides more capabilitties to enhance security operations :
 
@@ -52,7 +52,7 @@ Features provided by SIEM:
 >**Dashboards and Reporting** 
 
 splunk Dashboard example
-![[Pasted image 20261126235109.png]]
+![Pasted image 20261126235109.png](Photo/Pasted image 20261126235109.png)
 
 
 # Log sources :
@@ -61,7 +61,7 @@ splunk Dashboard example
 
 Windows records every event that can be viewed through the Event Viewer.
 
-![[Pasted image 20261126235508.png]]
+![Pasted image 20261126235508.png](Photo/Pasted image 20261126235508.png)
 
 ## Linux Machine:
 
@@ -76,7 +76,7 @@ Some of the common locations where Linux stores logs are:
 
 
 
-![[siem_hub_and_spoke_design.svg|617]]
+![siem_hub_and_spoke_design.svg](Photo/siem_hub_and_spoke_design.svg)
 
 
 ## Log ingestion: how logs get into a SIEM
