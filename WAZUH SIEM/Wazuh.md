@@ -31,7 +31,7 @@ ip addr show eth1
 
 The output showed `eth1` with IP `192.168.56.10` on the `192.168.56.0/24` subnet — exactly what we need for the agent to reach the manager.
 
-![Pasted image 20261206003700.png](Photo_folder/Pasted image 20261206003700.png)
+![Pasted image 20261206003700.png](Photo_folder/Pasted%20image%2020261206003700.png)
 
 ### 1.2 — Adding the Wazuh Repository Key
 
@@ -65,11 +65,11 @@ Once it finished, the terminal printed the access credentials:
 
 Opening `https://192.168.56.1` in a browser brings up the Wazuh login page. The certificate is self-signed so the browser shows "Not secure" — that's expected in a local lab.
 
-![Pasted image 20261206010732.png](Photo_folder/Pasted image 20261206010732.png)
+![Pasted image 20261206010732.png](Photo_folder/Pasted%20image%2020261206010732.png)
 
 After logging in, the overview page confirms the installation is working. At this stage no agents are connected yet, but the dashboard is already showing some baseline alerts from the manager itself (31 medium severity, 18 low severity in the last 24 hours).
 
-![Pasted image 20261206011153.png](Photo_folder/Pasted image 20261206011153.png)
+![Pasted image 20261206011153.png](Photo_folder/Pasted%20image%2020261206011153.png)
 
 ---
 
@@ -93,7 +93,7 @@ sudo WAZUH_MANAGER="192.168.56.1" apt-get install wazuh-agent
 
 Passing the manager's IP as an environment variable during installation tells the agent where to connect. No manual config file editing needed.
 
-![Pasted image 20261206012303.png](Photo_folder/Pasted image 20261206012303.png)
+![Pasted image 20261206012303.png](Photo_folder/Pasted%20image%2020261206012303.png)
 
 ### 2.3 — Starting the Agent Service
 
@@ -112,7 +112,7 @@ wazuh-agent.service - Wazuh agent
 
 The service spun up all its sub-processes — `wazuh-execd`, `wazuh-agentd`, `wazuh-syscheckd`, `wazuh-logcollector`, and `wazuh-modulesd` — which handle execution, communication, file integrity monitoring, log collection, and additional modules respectively.
 
-![Pasted image 20261206012649.png](Photo_folder/Pasted image 20261206012649.png)
+![Pasted image 20261206012649.png](Photo_folder/Pasted%20image%2020261206012649.png)
 
 ### 2.4 — Agent Appears in the Dashboard
 
@@ -122,9 +122,9 @@ Back on the Wazuh dashboard, the Agents Summary now shows 1 active agent, 0 disc
 |---|---|---|---|---|---|
 | 001 | scorpx | 192.168.56.10 | Kali GNU/Linux 2026.2 | v4.12.0 | active |
 
-![Pasted image 20261206014620.png](Photo_folder/Pasted image 20261206014620.png)
+![Pasted image 20261206014620.png](Photo_folder/Pasted%20image%2020261206014620.png)
 
-![Pasted image 20261206014650.png](Photo_folder/Pasted image 20261206014650.png)
+![Pasted image 20261206014650.png](Photo_folder/Pasted%20image%2020261206014650.png)
 
 The agent is live and reporting. We're ready to run the attack.
 
@@ -154,7 +154,7 @@ Hydra first confirmed that password authentication is enabled on the target SSH 
 [ATTEMPT] target 192.168.56.10 - login "scorpx" - pass "123456789" - 4 of 12670
 ```
 
-![Pasted image 20261206021109.png](Photo_folder/Pasted image 20261206021109.png)
+![Pasted image 20261206021109.png](Photo_folder/Pasted%20image%2020261206021109.png)
 
 Each failed attempt generates a `sshd: authentication failed` entry in the system logs on the Kali machine — and the Wazuh agent ships those logs to the manager in real time.
 
@@ -166,7 +166,7 @@ Each failed attempt generates a `sshd: authentication failed` entry in the syste
 
 In the Wazuh dashboard, I filtered events by `rule.description: sshd: authentication failed.` to isolate the attack traffic.
 
-![Pasted image 20261206021928.png](Photo_folder/Pasted image 20261206021928.png)
+![Pasted image 20261206021928.png](Photo_folder/Pasted%20image%2020261206021928.png)
 
 The log entries came in fast. Each one carried the full context:
 
@@ -176,7 +176,7 @@ The log entries came in fast. Each one carried the full context:
 - `data.dstuser: scorpx` — the targeted user
 - `rule.level: 5` — alert severity level
 
-![Pasted image 20261206022003.png](Photo_folder/Pasted image 20261206022003.png)
+![Pasted image 20261206022003.png](Photo_folder/Pasted%20image%2020261206022003.png)
 
 Over 269 failed authentication attempts were logged, all within a short window — a clear indicator of automated brute-forcing.
 
@@ -202,9 +202,9 @@ This is where Wazuh goes beyond just logging. Switching to the MITRE ATT&CK view
 | Initial Access | Minor activity |
 | Persistence | Minor activity |
 
-![Pasted image 20261206022411.png](Photo_folder/Pasted image 20261206022411.png)
+![Pasted image 20261206022411.png](Photo_folder/Pasted%20image%2020261206022411.png)
 
-![Pasted image 20261206022251.png](Photo_folder/Pasted image 20261206022251.png)
+![Pasted image 20261206022251.png](Photo_folder/Pasted%20image%2020261206022251.png)
 
 The "MITRE attacks by tactic" bar chart makes the spike unmistakable: Credential Access and Lateral Movement tower over everything else, with counts in the hundreds. The brute-force attempt stands out visually from all other background activity.
 

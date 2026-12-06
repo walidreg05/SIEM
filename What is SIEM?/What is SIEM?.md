@@ -2,7 +2,7 @@
 SIEM : Security  information and event management 
 
 As a Detection engineer , or a security engineer or threat detector engineer , whatever you want to call it , SIEM will help you to collect, analyze, and monitor security data in one central place. in real time , 
-![Pasted image 20261126233355.png](Photo/Pasted image 20261126233355.png)
+![Pasted image 20261126233355.png](Photo/Pasted%20image%2020261126233355.png)
 
 
 These devices continuously generate logs , we can call them **log sources**  , the logs generated ere extremely helpful to identify and analyse malicious activities , or general troubleshooting ,
@@ -52,7 +52,7 @@ Features provided by SIEM:
 >**Dashboards and Reporting** 
 
 splunk Dashboard example
-![Pasted image 20261126235109.png](Photo/Pasted image 20261126235109.png)
+![Pasted image 20261126235109.png](Photo/Pasted%20image%2020261126235109.png)
 
 
 # Log sources :
@@ -61,7 +61,7 @@ splunk Dashboard example
 
 Windows records every event that can be viewed through the Event Viewer.
 
-![Pasted image 20261126235508.png](Photo/Pasted image 20261126235508.png)
+![Pasted image 20261126235508.png](Photo/Pasted%20image%2020261126235508.png)
 
 ## Linux Machine:
 
